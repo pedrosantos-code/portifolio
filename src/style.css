@@ -1005,7 +1005,6 @@ button:focus-visible {
   aspect-ratio: 800 / 342;
   place-items: center;
   overflow: hidden;
-  border-bottom: 1px solid #ffffff12;
   color: inherit;
 }
 
@@ -1036,6 +1035,11 @@ button:focus-visible {
 
 .art-jobs img {
   object-fit: contain;
+}
+
+.art-portfolio img,
+.art-jobs img {
+  clip-path: inset(0 0 2px);
 }
 
 .art-chatbot {
@@ -1975,6 +1979,11 @@ button:focus-visible {
   border-color: #cbd9e1;
   background: linear-gradient(145deg, #ffffff, #f4f8fa 75%);
   box-shadow: 0 14px 36px #19384a12;
+}
+
+:root[data-theme="light"] .art-portfolio,
+:root[data-theme="light"] .art-jobs {
+  background: var(--background);
 }
 
 :root[data-theme="light"] .project-info h3 {

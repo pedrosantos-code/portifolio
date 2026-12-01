@@ -30,6 +30,9 @@ const heroTitle = document.querySelector<HTMLElement>(".hero h1");
 const themeToggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
 const themeColorMeta = document.querySelector<HTMLMetaElement>("#theme-color");
 const faviconLink = document.querySelector<HTMLLinkElement>("#favicon");
+const themedProjectImages = document.querySelectorAll<HTMLImageElement>(
+  ".project-art img[data-light-src][data-dark-src]",
+);
 const readingProgress = document.querySelector<HTMLElement>(".reading-progress");
 const readingProgressBar = document.querySelector<HTMLElement>(".reading-progress-bar");
 const backToTop = document.querySelector<HTMLButtonElement>(".back-to-top");
@@ -158,6 +161,14 @@ window.addEventListener("resize", () => {
 
 const applyTheme = (theme: "dark" | "light"): void => {
   document.documentElement.dataset.theme = theme;
+  for (const image of themedProjectImages) {
+    const source = theme === "dark" ? image.dataset.darkSrc : image.dataset.lightSrc;
+    if (!source) {
+      throw new Error("Não foi possível carregar a imagem do projeto para o tema selecionado.");
+    }
+    image.src = source;
+  }
+
   themeToggle?.setAttribute("aria-pressed", String(theme === "light"));
   themeToggle?.setAttribute(
     "aria-label",
