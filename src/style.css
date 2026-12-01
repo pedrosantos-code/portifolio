@@ -1986,6 +1986,10 @@ button:focus-visible {
   background: var(--background);
 }
 
+:root[data-theme="light"] .art-chatbot img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
 :root[data-theme="light"] .project-info h3 {
   color: #172a38;
 }
