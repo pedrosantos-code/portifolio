@@ -325,6 +325,7 @@ button:focus-visible {
   position: relative;
   display: inline-block;
   isolation: isolate;
+  padding-top: 0.12em;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -1478,18 +1479,42 @@ button:focus-visible {
   }
 
   .about-layout {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 20px;
     padding: 27px 6% 10px;
+  }
+
+  .portrait,
+  .is-narrower-than-initial .portrait {
+    display: none;
+    opacity: 0;
+    transform: translateY(-18px) scale(0.98);
+  }
+
+  .front-portrait,
+  .is-narrower-than-initial .front-portrait {
+    display: block;
+    opacity: 1;
+    transform: none;
+  }
+
+  .about-copy,
+  .is-narrower-than-initial .about-copy {
+    display: flex;
+    width: min(100%, 640px);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .about-text,
+  .is-narrower-than-initial .about-text {
+    text-align: center;
   }
 
   .is-narrower-than-initial .about-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .is-narrower-than-initial .portrait {
-    display: none;
   }
 
   .about-copy h2 {
