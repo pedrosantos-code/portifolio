@@ -183,7 +183,7 @@ const applyTheme = (theme: "dark" | "light"): void => {
   themeColorMeta?.setAttribute("content", theme === "light" ? "#f3f7fa" : "#080b10");
   faviconLink?.setAttribute(
     "href",
-    theme === "light" ? "/favicon-light.svg" : "/favicon.svg",
+    theme === "light" ? "/favicon-light.svg?v=3" : "/favicon.svg",
   );
 };
 
