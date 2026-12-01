@@ -71,7 +71,8 @@ a {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 5px;
 }
@@ -974,8 +975,8 @@ button:focus-visible {
 
 .project-grid {
   display: grid;
-  grid-auto-rows: 1fr;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: 20px;
   padding-inline: max(7%, calc((100vw - 1180px) / 2));
 }
@@ -1080,6 +1081,13 @@ button:focus-visible {
   padding: 19px 19px 17px;
 }
 
+.project-info > div:first-child {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  flex-direction: column;
+}
+
 .project-techs {
   display: flex;
   min-height: 52px;
@@ -1118,6 +1126,93 @@ button:focus-visible {
   font-size: 14px;
   line-height: 1.7;
   text-align: left;
+}
+
+.project-details {
+  width: 100%;
+  margin: auto 0 14px;
+  border-top: 1px solid #a9d4e01c;
+}
+
+.project-details summary {
+  position: relative;
+  padding: 10px 20px 10px 0;
+  color: #88d9f4;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.project-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-details summary::after {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  background:
+    linear-gradient(var(--blue), var(--blue)) center / 10px 1px no-repeat,
+    linear-gradient(var(--blue), var(--blue)) center / 1px 10px no-repeat;
+  content: "";
+  transform: translateY(-50%);
+}
+
+.project-details[open] summary::after {
+  background: linear-gradient(var(--blue), var(--blue)) center / 10px 1px no-repeat;
+}
+
+.project-detail-content {
+  display: grid;
+  gap: 7px;
+  padding-bottom: 12px;
+}
+
+.project-detail-content p {
+  margin: 0;
+  color: #aeb8c5;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.project-detail-content strong {
+  color: #e4f2f8;
+  font-weight: 600;
+}
+
+@media (min-width: 901px) and (max-width: 959px) {
+  .project-info > div:first-child {
+    min-height: 300px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1049px) {
+  .project-info > div:first-child {
+    min-height: 279px;
+  }
+}
+
+@media (min-width: 1050px) and (max-width: 1299px) {
+  .project-info > div:first-child {
+    min-height: 257px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 840px) {
+  .project-info > div:first-child {
+    min-height: 256px;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 680px) {
+  .project-info > div:first-child {
+    min-height: 280px;
+  }
 }
 
 .project-link {
@@ -1994,6 +2089,22 @@ button:focus-visible {
   border-color: #087fae46;
   background: #087fae0c;
   color: #075f80;
+}
+
+:root[data-theme="light"] .project-details {
+  border-color: #172a3820;
+}
+
+:root[data-theme="light"] .project-details summary {
+  color: #075f80;
+}
+
+:root[data-theme="light"] .project-detail-content p {
+  color: #526574;
+}
+
+:root[data-theme="light"] .project-detail-content strong {
+  color: #203746;
 }
 
 :root[data-theme="light"] .project-link {

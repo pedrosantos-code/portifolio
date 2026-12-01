@@ -85,7 +85,7 @@
       <main>
         <section class="hero panel" id="inicio" aria-labelledby="hero-title">
           <div class="hero-content">
-            <h1 id="hero-title">
+            <h1 id="hero-title" aria-label="Portfólio">
               <span>
                 PORT
                 <span class="hero-title-contact-shadow" aria-hidden="true"></span>
@@ -233,6 +233,8 @@
                   src="/assets/arbitragem-light.gif"
                   data-light-src="/assets/arbitragem-light.gif"
                   data-dark-src="/assets/arbitragem-dark.gif"
+                  loading="lazy"
+                  decoding="async"
                   alt="Demonstração animada do dashboard de arbitragem de criptomoedas"
                 />
                 <span class="art-index">01</span>
@@ -251,6 +253,24 @@
                     Desenvolvi um dashboard que reúne cotações de diferentes exchanges e
                     facilita a comparação de possíveis oportunidades de arbitragem.
                   </p>
+                  <details class="project-details">
+                    <summary>Detalhes do projeto</summary>
+                    <div class="project-detail-content">
+                      <p>
+                        <strong>Análise:</strong> filtros por ativo, corretora, período e
+                        regime de mercado; spreads recalculados conforme as corretoras
+                        selecionadas.
+                      </p>
+                      <p>
+                        <strong>Dados:</strong> históricos, não cotações em tempo real. O
+                        painel não inclui taxas ou slippage e não garante lucro.
+                      </p>
+                      <p>
+                        <strong>Arquitetura:</strong> cálculo dinâmico de spreads, integração
+                        contínua com GitHub e publicação automatizada no Streamlit Cloud.
+                      </p>
+                    </div>
+                  </details>
                 </div>
                 <div class="project-actions">
                   <a
@@ -284,6 +304,8 @@
                   src="/assets/alerta-vagas-light.gif"
                   data-light-src="/assets/alerta-vagas-light.gif"
                   data-dark-src="/assets/alerta-vagas-dark.gif"
+                  loading="lazy"
+                  decoding="async"
                   alt="Demonstração animada do painel Alerta de vagas"
                 />
                 <span class="art-index">02</span>
@@ -301,6 +323,24 @@
                     Centralizei ofertas de trabalho em um painel interativo, simplificando
                     a busca e o acompanhamento de novas vagas.
                   </p>
+                  <details class="project-details">
+                    <summary>Detalhes do projeto</summary>
+                    <div class="project-detail-content">
+                      <p>
+                        <strong>Busca:</strong> filtros por cargo, palavras-chave e empresa,
+                        além de indicadores de volume, compatibilidade e localização.
+                      </p>
+                      <p>
+                        <strong>Compatibilidade:</strong> compara a stack do perfil com a
+                        descrição das vagas. Os alertas por e-mail precisam de SMTP; sem
+                        essa configuração, a demonstração apenas mostra uma prévia.
+                      </p>
+                      <p>
+                        <strong>Dados:</strong> a base de vagas é proveniente de datasets do
+                        Glassdoor e do Kaggle.
+                      </p>
+                    </div>
+                  </details>
                 </div>
                 <div class="project-actions">
                   <a
@@ -334,6 +374,8 @@
                   src="/assets/chatbot-dark.gif"
                   data-light-src="/assets/chatbot-light.gif"
                   data-dark-src="/assets/chatbot-dark.gif"
+                  loading="lazy"
+                  decoding="async"
                   alt="Prévia da interface do Chatbot Local"
                 />
                 <span class="art-index">03</span>
@@ -352,6 +394,20 @@
                     Montei uma interface de conversa ligada a uma base local, permitindo
                     interagir com o assistente e personalizar suas respostas.
                   </p>
+                  <details class="project-details">
+                    <summary>Detalhes do projeto</summary>
+                    <div class="project-detail-content">
+                      <p>
+                        <strong>Funcionamento:</strong> procura perguntas semelhantes na
+                        base local e pede uma resposta ensinada quando não encontra uma
+                        opção confiável.
+                      </p>
+                      <p>
+                        <strong>Aprendizado:</strong> salva respostas e variações
+                        confirmadas; não treina um modelo de IA.
+                      </p>
+                    </div>
+                  </details>
                 </div>
                 <div class="project-actions">
                   <a
