@@ -66,6 +66,8 @@ if (!dataFilter || !dataChart || !dataTotal || !dataHighlight || !dataInsight) {
 const updateDataInsight = (series: { label: string; values: number[] }, monthIndex: number): void => {
   const monthValue = series.values[monthIndex];
   const previousValue = series.values[monthIndex - 1];
+  const groupText =
+    dataFilter.value === "all" ? "Somando todos os grupos" : `No grupo ${series.label}`;
   const change =
     monthIndex > 0 && previousValue > 0
       ? Math.round(((monthValue - previousValue) / previousValue) * 100)
@@ -76,8 +78,8 @@ const updateDataInsight = (series: { label: string; values: number[] }, monthInd
       : `, ${Math.abs(change)}% ${change >= 0 ? "a mais" : "a menos"} que no mês anterior`;
 
   dataInsight.textContent =
-    `${demoMonths[monthIndex]}: ${demoNumberFormatter.format(monthValue)} pedidos de exemplo` +
-    `${changeText}. Grupo: ${series.label}.`;
+    `${groupText}, ${demoMonths[monthIndex]} teve ` +
+    `${demoNumberFormatter.format(monthValue)} pedidos de exemplo${changeText}.`;
 };
 
 const renderDataChart = (): void => {

@@ -856,6 +856,16 @@ summary:focus-visible {
   font: inherit;
 }
 
+.data-filter-select option {
+  background: #0d1722;
+  color: #e3edf3;
+}
+
+.data-filter-select option:checked {
+  background: #164763;
+  color: #e3edf3;
+}
+
 .data-summary {
   display: flex;
   gap: 34px;
@@ -1211,7 +1221,7 @@ summary:focus-visible {
 
 @media (min-width: 841px) and (max-width: 900px) {
   .project-info > div:first-child {
-    min-height: 228px;
+    min-height: 229px;
   }
 }
 
@@ -2041,6 +2051,16 @@ summary:focus-visible {
   border-color: #9bb2c0;
   background: #ffffff;
   color: #203746;
+}
+
+:root[data-theme="light"] .data-filter-select option {
+  background: #ffffff;
+  color: #203746;
+}
+
+:root[data-theme="light"] .data-filter-select option:checked {
+  background: #d7f3ff;
+  color: #075f80;
 }
 
 :root[data-theme="light"] .data-stat > span,
