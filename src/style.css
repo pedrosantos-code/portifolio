@@ -1203,6 +1203,18 @@ summary:focus-visible {
   }
 }
 
+@media (min-width: 1300px) {
+  .project-info > div:first-child {
+    min-height: 232px;
+  }
+}
+
+@media (min-width: 841px) and (max-width: 900px) {
+  .project-info > div:first-child {
+    min-height: 228px;
+  }
+}
+
 @media (min-width: 681px) and (max-width: 840px) {
   .project-info > div:first-child {
     min-height: 256px;

@@ -46,7 +46,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 const themeStorageKey = "portfolio-theme";
 const demoMonths = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"];
 const demoSeries: Record<string, { label: string; values: number[] }> = {
-  all: { label: "Todas as categorias", values: [67, 81, 80, 99, 118, 135] },
+  all: { label: "Todos os grupos", values: [67, 81, 80, 99, 118, 135] },
   tech: { label: "Tecnologia", values: [32, 38, 35, 49, 57, 63] },
   home: { label: "Casa", values: [21, 25, 29, 26, 34, 41] },
   education: { label: "Educação", values: [14, 18, 16, 24, 27, 31] },
@@ -73,11 +73,11 @@ const updateDataInsight = (series: { label: string; values: number[] }, monthInd
   const changeText =
     change === null
       ? ""
-      : `, ${change >= 0 ? "alta" : "queda"} de ${Math.abs(change)}% em relação ao mês anterior`;
+      : `, ${Math.abs(change)}% ${change >= 0 ? "a mais" : "a menos"} que no mês anterior`;
 
   dataInsight.textContent =
-    `${demoMonths[monthIndex]}: ${demoNumberFormatter.format(monthValue)} pedidos demonstrativos` +
-    `${changeText} na categoria ${series.label}.`;
+    `${demoMonths[monthIndex]}: ${demoNumberFormatter.format(monthValue)} pedidos de exemplo` +
+    `${changeText}. Grupo: ${series.label}.`;
 };
 
 const renderDataChart = (): void => {
@@ -109,7 +109,7 @@ const renderDataChart = (): void => {
     button.setAttribute("aria-pressed", String(index === highlightIndex));
     button.setAttribute(
       "aria-label",
-      `${demoMonths[index]}: ${demoNumberFormatter.format(value)} pedidos demonstrativos`,
+      `${demoMonths[index]}: ${demoNumberFormatter.format(value)} pedidos de exemplo`,
     );
     valueLabel.className = "data-chart-value";
     valueLabel.textContent = demoNumberFormatter.format(value);
