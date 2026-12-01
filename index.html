@@ -39,6 +39,7 @@
     <title>Pedro Santos — Portfólio</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
     <div
       class="reading-progress"
       role="progressbar"
@@ -82,7 +83,7 @@
         <span class="topbar-year">PORTFÓLIO <span id="header-year"></span></span>
       </header>
 
-      <main>
+      <main id="main-content" tabindex="-1">
         <section class="hero panel" id="inicio" aria-labelledby="hero-title">
           <div class="hero-content">
             <h1 id="hero-title" aria-label="Portfólio">
@@ -228,19 +229,29 @@
                 rel="noopener noreferrer"
                 aria-label="Abrir a página que compara preços de moedas digitais"
               >
-                <picture
-                  class="project-art-media"
-                  data-light-src="/assets/arbitragem-light.webp"
-                  data-dark-src="/assets/arbitragem-dark.webp"
-                >
-                  <source type="image/webp" srcset="/assets/arbitragem-dark.webp" />
+                <picture class="project-art-media">
+                  <source
+                    class="project-art-poster"
+                    type="image/webp"
+                    media="(prefers-reduced-motion: reduce)"
+                    srcset="/assets/arbitragem-dark-poster.webp"
+                    data-light-src="/assets/arbitragem-light-poster.webp"
+                    data-dark-src="/assets/arbitragem-dark-poster.webp"
+                  />
+                  <source
+                    class="project-art-animation"
+                    type="image/webp"
+                    srcset="/assets/arbitragem-dark.webp"
+                    data-light-src="/assets/arbitragem-light.webp"
+                    data-dark-src="/assets/arbitragem-dark.webp"
+                  />
                   <img
                     src="/assets/arbitragem-dark.gif"
                     data-light-src="/assets/arbitragem-light.gif"
                     data-dark-src="/assets/arbitragem-dark.gif"
                     loading="lazy"
                     decoding="async"
-                    alt="Animação de uma página que compara preços de moedas digitais"
+                    alt="Prévia da página que compara preços de moedas digitais"
                   />
                 </picture>
                 <span class="art-index">01</span>
@@ -306,19 +317,29 @@
                 rel="noopener noreferrer"
                 aria-label="Abrir a página para procurar vagas"
               >
-                <picture
-                  class="project-art-media"
-                  data-light-src="/assets/alerta-vagas-light.webp"
-                  data-dark-src="/assets/alerta-vagas-dark.webp"
-                >
-                  <source type="image/webp" srcset="/assets/alerta-vagas-dark.webp" />
+                <picture class="project-art-media">
+                  <source
+                    class="project-art-poster"
+                    type="image/webp"
+                    media="(prefers-reduced-motion: reduce)"
+                    srcset="/assets/alerta-vagas-dark-poster.webp"
+                    data-light-src="/assets/alerta-vagas-light-poster.webp"
+                    data-dark-src="/assets/alerta-vagas-dark-poster.webp"
+                  />
+                  <source
+                    class="project-art-animation"
+                    type="image/webp"
+                    srcset="/assets/alerta-vagas-dark.webp"
+                    data-light-src="/assets/alerta-vagas-light.webp"
+                    data-dark-src="/assets/alerta-vagas-dark.webp"
+                  />
                   <img
                     src="/assets/alerta-vagas-dark.gif"
                     data-light-src="/assets/alerta-vagas-light.gif"
                     data-dark-src="/assets/alerta-vagas-dark.gif"
                     loading="lazy"
                     decoding="async"
-                    alt="Animação da página que ajuda a procurar vagas"
+                    alt="Prévia da página que ajuda a procurar vagas"
                   />
                 </picture>
                 <span class="art-index">02</span>
@@ -384,19 +405,29 @@
                 rel="noopener noreferrer"
                 aria-label="Abrir o chat de perguntas e respostas"
               >
-                <picture
-                  class="project-art-media"
-                  data-light-src="/assets/chatbot-light.webp"
-                  data-dark-src="/assets/chatbot-dark.webp"
-                >
-                  <source type="image/webp" srcset="/assets/chatbot-dark.webp" />
+                <picture class="project-art-media">
+                  <source
+                    class="project-art-poster"
+                    type="image/webp"
+                    media="(prefers-reduced-motion: reduce)"
+                    srcset="/assets/chatbot-dark-poster.webp"
+                    data-light-src="/assets/chatbot-light-poster.webp"
+                    data-dark-src="/assets/chatbot-dark-poster.webp"
+                  />
+                  <source
+                    class="project-art-animation"
+                    type="image/webp"
+                    srcset="/assets/chatbot-dark.webp"
+                    data-light-src="/assets/chatbot-light.webp"
+                    data-dark-src="/assets/chatbot-dark.webp"
+                  />
                   <img
                     src="/assets/chatbot-dark.gif"
                     data-light-src="/assets/chatbot-light.gif"
                     data-dark-src="/assets/chatbot-dark.gif"
                     loading="lazy"
                     decoding="async"
-                    alt="Prévia de um chat que responde perguntas"
+                    alt="Prévia do chat de perguntas e respostas"
                   />
                 </picture>
                 <span class="art-index">03</span>

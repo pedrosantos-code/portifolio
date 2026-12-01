@@ -31,7 +31,7 @@ const themeToggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
 const themeColorMeta = document.querySelector<HTMLMetaElement>("#theme-color");
 const faviconLink = document.querySelector<HTMLLinkElement>("#favicon");
 const themedProjectMedia = document.querySelectorAll<HTMLPictureElement>(
-  ".project-art picture[data-light-src][data-dark-src]",
+  ".project-art picture",
 );
 const readingProgress = document.querySelector<HTMLElement>(".reading-progress");
 const readingProgressBar = document.querySelector<HTMLElement>(".reading-progress-bar");
@@ -289,16 +289,21 @@ window.addEventListener("resize", () => {
 const applyTheme = (theme: "dark" | "light"): void => {
   document.documentElement.dataset.theme = theme;
   for (const media of themedProjectMedia) {
-    const source = theme === "dark" ? media.dataset.darkSrc : media.dataset.lightSrc;
     const image = media.querySelector<HTMLImageElement>("img");
     const fallbackSource =
       theme === "dark" ? image?.dataset.darkSrc : image?.dataset.lightSrc;
-    const webpSource = media.querySelector<HTMLSourceElement>('source[type="image/webp"]');
-    if (!source || !image || !fallbackSource || !webpSource) {
+    const posterSource = media.querySelector<HTMLSourceElement>(".project-art-poster");
+    const animationSource = media.querySelector<HTMLSourceElement>(".project-art-animation");
+    const poster =
+      theme === "dark" ? posterSource?.dataset.darkSrc : posterSource?.dataset.lightSrc;
+    const animation =
+      theme === "dark" ? animationSource?.dataset.darkSrc : animationSource?.dataset.lightSrc;
+    if (!image || !fallbackSource || !posterSource || !poster || !animationSource || !animation) {
       throw new Error("Não foi possível carregar a imagem do projeto para o tema selecionado.");
     }
 
-    webpSource.srcset = source;
+    posterSource.srcset = poster;
+    animationSource.srcset = animation;
     image.src = fallbackSource;
   }
 
