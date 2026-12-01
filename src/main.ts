@@ -251,8 +251,8 @@ const animateHeroTitle = (timestamp: number): void => {
   heroTitle.style.setProperty("--title-split-x", `${separation}px`);
   heroTitle.style.setProperty("--title-split-y", `${8 * unsettledProgress}px`);
   heroTitle.style.setProperty("--title-depth", `${-90 * unsettledProgress}px`);
-  heroTitle.style.setProperty("--title-rotation", `${16 * unsettledProgress}deg`);
-  heroTitle.style.setProperty("--title-roll", `${4 * unsettledProgress}deg`);
+  heroTitle.style.setProperty("--title-rotation", `${2 * unsettledProgress}deg`);
+  heroTitle.style.setProperty("--title-roll", `${0.5 * unsettledProgress}deg`);
   heroTitle.style.setProperty("--title-friction", friction.toFixed(3));
   heroTitle.classList.toggle("is-dragging", friction > 0.04);
 

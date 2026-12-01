@@ -325,7 +325,6 @@ button:focus-visible {
   position: relative;
   display: inline-block;
   isolation: isolate;
-  padding-top: 0.12em;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -467,6 +466,7 @@ button:focus-visible {
 .hero-title-blue {
   position: relative;
   display: inline-block;
+  line-height: 1.15;
   padding-right: 0.08em;
   margin-right: -0.08em;
   color: var(--blue);
