@@ -829,6 +829,21 @@ summary:focus-visible {
   gap: 24px;
 }
 
+.data-lab-instructions {
+  display: grid;
+  gap: 7px;
+}
+
+.data-lab-instruction-title {
+  margin: 0;
+  color: var(--blue);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .data-lab-description {
   max-width: 540px;
   margin: 0;
@@ -846,24 +861,97 @@ summary:focus-visible {
   font-size: 10px;
 }
 
+.data-filter-control {
+  position: relative;
+}
+
 .data-filter-select {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 40px;
-  padding: 0 34px 0 11px;
+  padding: 0 11px;
   border: 1px solid #a9d4e03a;
   border-radius: 7px;
   background: #080f17;
   color: #e3edf3;
   font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.data-filter-select option {
+.data-filter-select:hover,
+.data-filter-select[aria-expanded="true"] {
+  border-color: #42b8d480;
+}
+
+.data-filter-select:focus-visible,
+.data-filter-option:focus-visible {
+  outline: 2px solid #42b8d4;
+  outline-offset: 2px;
+}
+
+.data-filter-select svg {
+  width: 14px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform 160ms ease;
+}
+
+.data-filter-select[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.data-filter-options {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid #a9d4e03a;
+  border-radius: 9px;
   background: #0d1722;
+  box-shadow: 0 12px 28px #0008;
+}
+
+.data-filter-options[hidden] {
+  display: none;
+}
+
+.data-filter-option {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  border-radius: 5px;
+  color: #c5d1da;
+  cursor: pointer;
+}
+
+.data-filter-option:hover,
+.data-filter-option:focus,
+.data-filter-option[aria-selected="true"] {
+  background: #42b8d41c;
   color: #e3edf3;
 }
 
-.data-filter-select option:checked {
-  background: #164763;
-  color: #e3edf3;
+.data-filter-option[aria-selected="true"]::after {
+  color: #42b8d4;
+  content: "✓";
+}
+
+.data-filter-native {
+  display: none;
 }
 
 .data-summary {
@@ -2053,14 +2141,25 @@ summary:focus-visible {
   color: #203746;
 }
 
-:root[data-theme="light"] .data-filter-select option {
+:root[data-theme="light"] .data-filter-options {
+  border-color: #b9d1dc;
   background: #ffffff;
+  box-shadow: 0 12px 28px #263e4d24;
+}
+
+:root[data-theme="light"] .data-filter-option {
   color: #203746;
 }
 
-:root[data-theme="light"] .data-filter-select option:checked {
+:root[data-theme="light"] .data-filter-option:hover,
+:root[data-theme="light"] .data-filter-option:focus,
+:root[data-theme="light"] .data-filter-option[aria-selected="true"] {
   background: #d7f3ff;
   color: #075f80;
+}
+
+:root[data-theme="light"] .data-filter-option[aria-selected="true"]::after {
+  color: #087fae;
 }
 
 :root[data-theme="light"] .data-stat > span,

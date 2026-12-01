@@ -37,7 +37,10 @@ const readingProgress = document.querySelector<HTMLElement>(".reading-progress")
 const readingProgressBar = document.querySelector<HTMLElement>(".reading-progress-bar");
 const backToTop = document.querySelector<HTMLButtonElement>(".back-to-top");
 const skillDetails = document.querySelector<HTMLElement>(".about-details");
-const dataFilter = document.querySelector<HTMLSelectElement>(".data-filter-select");
+const dataFilter = document.querySelector<HTMLSelectElement>(".data-filter-native");
+const dataFilterControl = document.querySelector<HTMLButtonElement>(".data-filter-select");
+const dataFilterValue = document.querySelector<HTMLElement>("#data-filter-value");
+const dataFilterOptions = document.querySelector<HTMLElement>("#data-filter-options");
 const dataChart = document.querySelector<HTMLUListElement>(".data-chart");
 const dataTotal = document.querySelector<HTMLElement>(".data-total");
 const dataHighlight = document.querySelector<HTMLElement>(".data-highlight");
@@ -59,9 +62,128 @@ let titleLastFrameTime = 0;
 let titleAnimationFrame = 0;
 let previousScrollY = window.scrollY;
 
-if (!dataFilter || !dataChart || !dataTotal || !dataHighlight || !dataInsight) {
+if (
+  !dataFilter ||
+  !dataFilterControl ||
+  !dataFilterValue ||
+  !dataFilterOptions ||
+  !dataChart ||
+  !dataTotal ||
+  !dataHighlight ||
+  !dataInsight
+) {
   throw new Error("Não foi possível inicializar a demonstração interativa de dados.");
 }
+
+const filterOptionElements = Array.from(dataFilter.options, (option) => {
+  const element = document.createElement("div");
+  element.className = "data-filter-option";
+  element.setAttribute("role", "option");
+  element.tabIndex = -1;
+  element.dataset.value = option.value;
+  element.textContent = option.textContent;
+  return element;
+});
+dataFilterOptions.replaceChildren(...filterOptionElements);
+
+const syncDataFilterControl = (): void => {
+  const selectedOption = Array.from(dataFilter.options).find(
+    (option) => option.value === dataFilter.value,
+  );
+  if (!selectedOption) {
+    throw new Error(`Não foi possível encontrar o grupo selecionado: ${dataFilter.value}`);
+  }
+
+  dataFilterValue.textContent = selectedOption.textContent;
+  for (const option of filterOptionElements) {
+    option.setAttribute("aria-selected", String(option.dataset.value === dataFilter.value));
+  }
+};
+
+const closeDataFilter = (restoreFocus = false): void => {
+  dataFilterControl.setAttribute("aria-expanded", "false");
+  dataFilterOptions.hidden = true;
+  if (restoreFocus) {
+    dataFilterControl.focus();
+  }
+};
+
+const openDataFilter = (): void => {
+  dataFilterControl.setAttribute("aria-expanded", "true");
+  dataFilterOptions.hidden = false;
+  filterOptionElements.find((option) => option.dataset.value === dataFilter.value)?.focus();
+};
+
+syncDataFilterControl();
+dataFilterControl.addEventListener("click", () => {
+  if (dataFilterOptions.hidden) {
+    openDataFilter();
+  } else {
+    closeDataFilter();
+  }
+});
+dataFilterControl.addEventListener("keydown", (event: KeyboardEvent) => {
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    openDataFilter();
+  }
+});
+dataFilterOptions.addEventListener("keydown", (event: KeyboardEvent) => {
+  const currentIndex = filterOptionElements.findIndex(
+    (option) => option === document.activeElement,
+  );
+  let nextIndex = currentIndex;
+
+  if (event.key === "ArrowDown") {
+    nextIndex = (currentIndex + 1) % filterOptionElements.length;
+  } else if (event.key === "ArrowUp") {
+    nextIndex = (currentIndex - 1 + filterOptionElements.length) % filterOptionElements.length;
+  } else if (event.key === "Home") {
+    nextIndex = 0;
+  } else if (event.key === "End") {
+    nextIndex = filterOptionElements.length - 1;
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    closeDataFilter(true);
+    return;
+  } else if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    const activeOption = filterOptionElements[currentIndex];
+    if (activeOption) {
+      dataFilter.value = activeOption.dataset.value ?? "";
+      dataFilter.dispatchEvent(new Event("change", { bubbles: true }));
+      closeDataFilter(true);
+    }
+    return;
+  } else if (event.key === "Tab") {
+    closeDataFilter();
+    return;
+  } else {
+    return;
+  }
+
+  event.preventDefault();
+  filterOptionElements[nextIndex]?.focus();
+});
+dataFilterOptions.addEventListener("click", (event: MouseEvent) => {
+  if (!(event.target instanceof Element)) {
+    return;
+  }
+
+  const selectedOption = event.target.closest<HTMLElement>(".data-filter-option");
+  if (!selectedOption) {
+    return;
+  }
+
+  dataFilter.value = selectedOption.dataset.value ?? "";
+  dataFilter.dispatchEvent(new Event("change", { bubbles: true }));
+  closeDataFilter(true);
+});
+document.addEventListener("pointerdown", (event: PointerEvent) => {
+  if (event.target instanceof Node && !dataFilterControl.parentElement?.contains(event.target)) {
+    closeDataFilter();
+  }
+});
 
 const updateDataInsight = (series: { label: string; values: number[] }, monthIndex: number): void => {
   const monthValue = series.values[monthIndex];
@@ -130,7 +252,10 @@ const renderDataChart = (): void => {
   updateDataInsight(series, highlightIndex);
 };
 
-dataFilter.addEventListener("change", renderDataChart);
+dataFilter.addEventListener("change", () => {
+  syncDataFilterControl();
+  renderDataChart();
+});
 dataChart.addEventListener("click", (event: MouseEvent) => {
   if (!(event.target instanceof Element)) {
     return;

@@ -448,19 +448,44 @@
           </div>
           <div class="data-lab" aria-label="Exemplo interativo com números inventados">
             <div class="data-lab-heading">
-              <p class="data-lab-description">
-                Escolha um grupo e clique em um mês no gráfico. Os números mudam para
-                mostrar a diferença.
-              </p>
-              <label class="data-filter">
-                <span>Escolha um grupo</span>
-                <select class="data-filter-select" aria-label="Escolha um grupo de números">
-                  <option value="all">Todos os grupos</option>
-                  <option value="tech">Tecnologia</option>
-                  <option value="home">Casa</option>
-                  <option value="education">Educação</option>
-                </select>
-              </label>
+              <div class="data-lab-instructions">
+                <h3 class="data-lab-instruction-title">Como usar?</h3>
+                <p class="data-lab-description">
+                  Escolha um grupo e clique em um mês no gráfico. Os números mudam para
+                  mostrar a diferença.
+                </p>
+              </div>
+              <div class="data-filter">
+                <span id="data-filter-label">Escolha um grupo</span>
+                <div class="data-filter-control">
+                  <button
+                    class="data-filter-select"
+                    type="button"
+                    aria-labelledby="data-filter-label data-filter-value"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="data-filter-options"
+                  >
+                    <span id="data-filter-value">Todos os grupos</span>
+                    <svg aria-hidden="true" viewBox="0 0 16 16">
+                      <path d="m4 6 4 4 4-4" />
+                    </svg>
+                  </button>
+                  <div
+                    class="data-filter-options"
+                    id="data-filter-options"
+                    role="listbox"
+                    aria-labelledby="data-filter-label"
+                    hidden
+                  ></div>
+                  <select class="data-filter-native" aria-hidden="true" tabindex="-1">
+                    <option value="all">Todos os grupos</option>
+                    <option value="tech">Tecnologia</option>
+                    <option value="home">Casa</option>
+                    <option value="education">Educação</option>
+                  </select>
+                </div>
+              </div>
             </div>
             <div class="data-summary" aria-label="Resumo dos pedidos de exemplo">
               <div class="data-stat">
