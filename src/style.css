@@ -1398,7 +1398,9 @@ summary:focus-visible {
   transition:
     border-color 180ms ease,
     background-color 180ms ease,
-    color 180ms ease;
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .project-actions {
@@ -1410,7 +1412,9 @@ summary:focus-visible {
 
 .project-link-primary {
   border-color: #18baff65;
-  background: #18baff12;
+  background: var(--blue);
+  color: #061019;
+  font-weight: 600;
 }
 
 .project-link span {
@@ -1419,15 +1423,23 @@ summary:focus-visible {
   transition: transform 180ms ease;
 }
 
+.project-link-primary span {
+  color: #061019;
+}
+
 .project-card:focus-within {
   border-color: #18baff91;
   box-shadow: 0 0 0 3px #18baff18, 0 18px 42px #0006;
 }
 
-.project-art:focus-visible,
-.project-link:focus-visible {
+.project-art:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: -4px;
+}
+
+.project-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 .project-link:hover,
@@ -1435,6 +1447,20 @@ summary:focus-visible {
   border-color: #18baff67;
   background-color: #18baff12;
   color: var(--blue);
+  box-shadow: 0 5px 16px #18baff18;
+  transform: translateY(-2px);
+}
+
+.project-link-primary:hover,
+.project-link-primary:focus-visible {
+  border-color: #18baff;
+  background: #49c9ff;
+  color: #061019;
+}
+
+.project-link:active {
+  box-shadow: none;
+  transform: translateY(0) scale(0.98);
 }
 
 .project-link:hover span,
@@ -2310,9 +2336,13 @@ summary:focus-visible {
 }
 
 :root[data-theme="light"] .project-link-primary {
-  border-color: #087fae55;
-  background: #087fae12;
-  color: #075f80;
+  border-color: #087fae;
+  background: #087fae;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .project-link-primary span {
+  color: #ffffff;
 }
 
 :root[data-theme="light"] .project-link:hover,
@@ -2324,9 +2354,9 @@ summary:focus-visible {
 
 :root[data-theme="light"] .project-link-primary:hover,
 :root[data-theme="light"] .project-link-primary:focus-visible {
-  border-color: #087fae;
-  background: #c8eaf5;
-  color: #064b67;
+  border-color: #066d94;
+  background: #066d94;
+  color: #ffffff;
 }
 
 :root[data-theme="light"] .projects-note {
